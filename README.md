@@ -26,16 +26,23 @@ The skills are adapted from Matt Pocock's MIT-licensed engineering skills and or
 
 ## Install
 
-Register this plugin through a Codex marketplace entry that points at this flat plugin root. In the local umbrella workspace, the `local-codex` marketplace entry uses `./plugins/codex-real-engineering-skills`.
+Register the public GitHub marketplace source, then install the plugin from that marketplace:
+
+```bash
+codex plugin marketplace add MaxFabian25/codex-real-engineering-skills
+codex plugin add codex-real-engineering-skills@codex-real-engineering-skills
+```
+
+In the local umbrella workspace, the `local-codex` marketplace entry also points at this flat plugin root via `./plugins/codex-real-engineering-skills`.
 
 ```bash
 codex plugin add codex-real-engineering-skills@local-codex
 ```
 
-Then enable the plugin in your Codex config:
+Then enable the installed plugin in your Codex config:
 
 ```toml
-[plugins."codex-real-engineering-skills@local-codex"]
+[plugins."codex-real-engineering-skills@codex-real-engineering-skills"]
 enabled = true
 ```
 
@@ -47,6 +54,15 @@ Check the local marketplace registration from the umbrella workspace:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify_inventory.py --skip-runtime
+```
+
+Check the public GitHub marketplace path from a clean temporary Codex home:
+
+```bash
+tmp_home="$(mktemp -d)"
+CODEX_HOME="$tmp_home" codex plugin marketplace add MaxFabian25/codex-real-engineering-skills
+CODEX_HOME="$tmp_home" codex plugin add codex-real-engineering-skills@codex-real-engineering-skills
+rm -rf "$tmp_home"
 ```
 
 Check that Codex can see the plugin skills:
@@ -61,10 +77,11 @@ rg "Codex Real Engineering Skills|codex-real-engineering-skills:tdd|codex-real-e
 
 ```text
 .codex-plugin/plugin.json
+.agents/plugins/marketplace.json
 skills/
 ```
 
-The plugin manifest and skill pack live at the repository root. Marketplace catalogs should point at this root instead of a nested payload directory.
+The plugin manifest and skill pack live at the repository root. Marketplace catalogs should point at this root instead of a nested payload directory; this repository's public marketplace manifest uses a GitHub `url` source for the flat plugin root.
 
 ## Attribution
 

@@ -27,8 +27,8 @@ Run against a temporary Codex home after the release commit has been pushed to G
 
 ```bash
 tmp_home="$(mktemp -d)"
-CODEX_HOME="$tmp_home" codex plugin marketplace add <marketplace-source>
-CODEX_HOME="$tmp_home" codex plugin add codex-real-engineering-skills@<marketplace-name>
+CODEX_HOME="$tmp_home" codex plugin marketplace add MaxFabian25/codex-real-engineering-skills
+CODEX_HOME="$tmp_home" codex plugin add codex-real-engineering-skills@codex-real-engineering-skills
 rm -rf "$tmp_home"
 ```
 

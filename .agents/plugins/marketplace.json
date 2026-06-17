@@ -1,0 +1,20 @@
+{
+  "name": "codex-real-engineering-skills",
+  "interface": {
+    "displayName": "Codex Real Engineering Skills"
+  },
+  "plugins": [
+    {
+      "name": "codex-real-engineering-skills",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/MaxFabian25/codex-real-engineering-skills.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
