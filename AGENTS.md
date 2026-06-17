@@ -2,13 +2,9 @@
 
 ## Public Release Contract
 
-This repository is a public Codex plugin marketplace. Preserve the root marketplace entrypoint at `.agents/plugins/marketplace.json` and the plugin bundle at `plugins/codex-real-engineering-skills/`.
+This repository is a public Codex plugin source. Preserve the flat plugin root with `.codex-plugin/plugin.json` and `skills/` at the repository root.
 
-Do not reintroduce direct `~/.codex/skills` or `~/.agents/skills` install instructions as the primary path. Public installation should use:
-
-```bash
-codex plugin marketplace add MaxFabian25/codex-real-engineering-skills
-```
+Do not reintroduce direct `~/.codex/skills` or `~/.agents/skills` install instructions as the primary path. Do not reintroduce a repo-local `.agents/plugins/marketplace.json` or nested `plugins/codex-real-engineering-skills/` payload for compatibility. Marketplace catalogs should point at this flat plugin root; in local development, the umbrella `local-codex` marketplace uses `./plugins/codex-real-engineering-skills`.
 
 ## Documentation Authority
 
@@ -27,7 +23,6 @@ Prefer hard cutovers. Remove stale install routes or metadata instead of keeping
 
 When changing plugin packaging, verify all of:
 
-- `.agents/plugins/marketplace.json` parses as JSON.
-- `plugins/codex-real-engineering-skills/.codex-plugin/plugin.json` parses as JSON.
-- The plugin bundle contains the expected skill entrypoints.
+- `.codex-plugin/plugin.json` parses as JSON.
+- The flat plugin root contains the expected skill entrypoints under `skills/`.
 - A git-backed Codex marketplace install resolves from GitHub, and an enabled real Codex home exposes the namespaced skills in `codex debug prompt-input`.

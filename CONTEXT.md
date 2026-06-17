@@ -5,11 +5,11 @@ This context defines the release and packaging language for the Codex Real Engin
 ## Language
 
 **Codex Marketplace**:
-A repository-level catalog that Codex can register with `codex plugin marketplace add`.
-_Avoid_: Skill folder, plugin cache
+A catalog that Codex can register with `codex plugin marketplace add`.
+_Avoid_: Skill folder, plugin cache, plugin root
 
 **Plugin Bundle**:
-The installable Codex plugin under `plugins/codex-real-engineering-skills/`.
+The installable Codex plugin at the repository root.
 _Avoid_: Marketplace root, skill root
 
 **Skill Pack**:
@@ -26,7 +26,7 @@ _Avoid_: Local install, cache refresh
 
 ## Relationships
 
-- A **Codex Marketplace** contains one **Plugin Bundle** in this repository.
+- A **Codex Marketplace** contains an entry that points at this repository's **Plugin Bundle**.
 - The **Plugin Bundle** exposes one **Skill Pack**.
 - The **Skill Pack** is adapted from the **Upstream Source**.
 - A **Public Release** requires clear attribution, install instructions, privacy notes, and security reporting guidance.
@@ -34,8 +34,8 @@ _Avoid_: Local install, cache refresh
 ## Example dialogue
 
 > **Dev:** "Can I install the **Skill Pack** directly from this repo?"
-> **Domain expert:** "Install the **Codex Marketplace**. Codex will hydrate the **Plugin Bundle** and expose the namespaced skills."
+> **Domain expert:** "Enable the **Plugin Bundle** through a **Codex Marketplace** entry. Codex will hydrate the flat root and expose the namespaced skills."
 
 ## Flagged ambiguities
 
-- "Repo install" previously meant both direct skill-root copying and marketplace registration. Resolved: public installation means registering the **Codex Marketplace**.
+- "Repo install" previously meant both direct skill-root copying and marketplace registration. Resolved: public installation means enabling the **Plugin Bundle** through a marketplace entry.

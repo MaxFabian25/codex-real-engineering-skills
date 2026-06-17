@@ -1,0 +1,47 @@
+{
+  "name": "codex-real-engineering-skills",
+  "version": "0.1.0",
+  "description": "Codex-native engineering workflow skills.",
+  "author": {
+    "name": "Max Fabian",
+    "url": "https://github.com/MaxFabian25"
+  },
+  "homepage": "https://github.com/MaxFabian25/codex-real-engineering-skills",
+  "repository": "https://github.com/MaxFabian25/codex-real-engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "skills",
+    "engineering",
+    "tdd",
+    "triage",
+    "architecture",
+    "codebase-design",
+    "diagnosis",
+    "domain-modeling",
+    "teaching"
+  ],
+  "interface": {
+    "displayName": "Codex Real Engineering Skills",
+    "shortDescription": "Engineering workflow skills",
+    "longDescription": "Codex-native marketplace packaging of engineering workflow skills adapted from mattpocock/skills at commit bddb833cbaa322ff89d07e490530860aa73a4293.",
+    "developerName": "MaxFabian25",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/MaxFabian25/codex-real-engineering-skills",
+    "defaultPrompt": [
+      "Use $grill-with-docs to challenge this plan.",
+      "Use $tdd to implement this test-first.",
+      "Use $diagnosing-bugs to debug this failure."
+    ],
+    "brandColor": "#2563EB",
+    "screenshots": [],
+    "privacyPolicyURL": "https://github.com/MaxFabian25/codex-real-engineering-skills/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/MaxFabian25/codex-real-engineering-skills/blob/main/LICENSE"
+  },
+  "skills": "./skills/"
+}

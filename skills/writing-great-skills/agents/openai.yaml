@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writing Great Skills"
+  short_description: "Reference for stronger skill design"
+  default_prompt: "Use $writing-great-skills to improve this skill."
+policy:
+  allow_implicit_invocation: true

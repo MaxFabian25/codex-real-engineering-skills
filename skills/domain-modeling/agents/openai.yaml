@@ -1,0 +1,6 @@
+interface:
+  display_name: "Domain Modeling"
+  short_description: "Sharpen project domain language"
+  default_prompt: "Use $domain-modeling to refine this repo's terms and decisions."
+policy:
+  allow_implicit_invocation: true

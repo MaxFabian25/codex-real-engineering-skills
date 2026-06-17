@@ -5,16 +5,15 @@ This repository packages Codex-native adaptations of Matt Pocock's engineering w
 ## Upstream Source
 
 - Upstream repository: <https://github.com/mattpocock/skills>
-- Upstream commit referenced by this plugin: `2bf70051928429983de3b5718d277150926f8c89`
+- Upstream commit referenced by this plugin: `bddb833cbaa322ff89d07e490530860aa73a4293`
 - Upstream license: MIT
 
 ## Adaptation Notes
 
-The adapted version keeps the skill intent and workflow language while packaging the content as a Codex plugin marketplace:
+The adapted version keeps the skill intent and workflow language while packaging the content as a flat Codex plugin:
 
-- Adds `.agents/plugins/marketplace.json` for Codex marketplace registration.
-- Moves the plugin payload under `plugins/codex-real-engineering-skills/`.
 - Adds `.codex-plugin/plugin.json` metadata.
+- Moves the skill payload under the repository-root `skills/` directory.
 - Uses Codex namespaced skill triggers such as `codex-real-engineering-skills:tdd`.
 
-The original MIT license notice is preserved in [LICENSE](LICENSE) and in the plugin bundle.
+The original MIT license notice is preserved in [LICENSE](LICENSE).

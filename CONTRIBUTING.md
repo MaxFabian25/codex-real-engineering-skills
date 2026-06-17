@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions should keep this repository usable as a Codex plugin marketplace.
+Contributions should keep this repository usable as a flat Codex plugin source.
 
 ## Before Opening a Pull Request
 
@@ -14,11 +14,11 @@ For skill changes:
 - Avoid adding runtime dependencies unless the skill explicitly needs deterministic helper scripts.
 - Preserve upstream attribution when adapting existing content.
 
-For marketplace changes:
+For packaging changes:
 
-- Keep `.agents/plugins/marketplace.json` as the marketplace entrypoint.
-- Keep the plugin bundle under `plugins/codex-real-engineering-skills/`.
-- Keep `.codex-plugin/plugin.json` aligned with the marketplace entry.
+- Keep `.codex-plugin/plugin.json` at the repository root.
+- Keep the skill entrypoints under root `skills/`.
+- Keep external marketplace entries aligned to this repository root.
 
 ## Public Discussion
 

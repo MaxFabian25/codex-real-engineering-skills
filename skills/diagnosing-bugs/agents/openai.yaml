@@ -1,0 +1,6 @@
+interface:
+  display_name: "Diagnosing Bugs"
+  short_description: "Structured bug diagnosis loops"
+  default_prompt: "Use $diagnosing-bugs to debug this failing workflow."
+policy:
+  allow_implicit_invocation: true

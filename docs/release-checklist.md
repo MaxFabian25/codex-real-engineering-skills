@@ -14,26 +14,25 @@ Use this checklist before making the repository public or publishing a new relea
 ## Codex Marketplace Checks
 
 ```bash
-python3 -m json.tool .agents/plugins/marketplace.json >/dev/null
-python3 -m json.tool plugins/codex-real-engineering-skills/.codex-plugin/plugin.json >/dev/null
-test -f plugins/codex-real-engineering-skills/.codex-plugin/plugin.json
-find plugins/codex-real-engineering-skills/skills -maxdepth 2 -name SKILL.md | wc -l
+python3 -m json.tool .codex-plugin/plugin.json >/dev/null
+test -f .codex-plugin/plugin.json
+find skills -maxdepth 2 -name SKILL.md | wc -l
 ```
 
-Expected skill count: `15`.
+Expected skill count: `17`.
 
 ## Fresh Marketplace Source Check
 
-Run against a temporary Codex home after the release commit has been pushed to GitHub. This verifies that Codex can resolve and clone the public git-backed marketplace source:
+Run against a temporary Codex home after the release commit has been pushed to GitHub. This verifies that Codex can resolve and clone a public git-backed marketplace source that points at this plugin root:
 
 ```bash
 tmp_home="$(mktemp -d)"
-CODEX_HOME="$tmp_home" codex plugin marketplace add MaxFabian25/codex-real-engineering-skills
-CODEX_HOME="$tmp_home" codex plugin marketplace upgrade codex-real-engineering-skills
+CODEX_HOME="$tmp_home" codex plugin marketplace add <marketplace-source>
+CODEX_HOME="$tmp_home" codex plugin add codex-real-engineering-skills@<marketplace-name>
 rm -rf "$tmp_home"
 ```
 
-Use the git-backed GitHub install for this check. A local filesystem marketplace path validates the manifest shape, but it is not the public installation path.
+Use the git-backed GitHub marketplace for this check. A local filesystem marketplace path validates the manifest shape, but it is not the public installation path.
 
 ## Secret And Private Path Check
 
@@ -52,6 +51,7 @@ tmp_prompt="$(mktemp)"
 codex debug prompt-input "verify codex-real-engineering-skills" > "$tmp_prompt"
 rg 'Codex Real Engineering Skills' "$tmp_prompt"
 rg 'codex-real-engineering-skills:tdd' "$tmp_prompt"
-rg 'codex-real-engineering-skills:diagnose' "$tmp_prompt"
+rg 'codex-real-engineering-skills:diagnosing-bugs' "$tmp_prompt"
+rg 'codex-real-engineering-skills:codebase-design' "$tmp_prompt"
 rg 'codex-real-engineering-skills:teach' "$tmp_prompt"
 ```

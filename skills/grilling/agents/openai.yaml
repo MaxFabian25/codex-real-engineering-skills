@@ -1,0 +1,6 @@
+interface:
+  display_name: "Grilling"
+  short_description: "Relentless plan interview loop"
+  default_prompt: "Use $grilling to interview me about this plan."
+policy:
+  allow_implicit_invocation: true
