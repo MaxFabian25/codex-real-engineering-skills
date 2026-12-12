@@ -14,9 +14,16 @@ Use this checklist before making the repository public or publishing a new relea
 ## Codex Marketplace Checks
 
 ```bash
-python3 -m json.tool .codex-plugin/plugin.json >/dev/null
-test -f .codex-plugin/plugin.json
-find skills -maxdepth 2 -name SKILL.md | wc -l
+python3 -m json.tool .codex-plugin/plugin.json >/dev/null &&
+test -f .codex-plugin/plugin.json &&
+python3 - <<'PY'
+from pathlib import Path
+
+count = sum(path.is_file() for path in Path("skills").glob("*/SKILL.md"))
+if count != 17:
+    raise SystemExit(f"Found {count} skills. Restore the 17 skills/<name>/SKILL.md files listed in README.md.")
+print(count)
+PY
 ```
 
 Expected skill count: `17`.

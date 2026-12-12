@@ -1,28 +1,16 @@
-# Repository Instructions
+# Public Codex plugin and marketplace
 
-## Public Release Contract
+Keep this repository self-contained, with `.codex-plugin/plugin.json` and `skills/` at the [flat root](docs/adr/0001-standard-codex-marketplace-layout.md).
 
-This repository is a public Codex plugin source and a self-contained Codex marketplace source. Preserve the flat plugin root with `.codex-plugin/plugin.json` and `skills/` at the repository root.
+- Point catalogs at that root. The public marketplace uses this repository's GitHub `url`. For local development, the `local-codex` marketplace uses `./plugins/codex-real-engineering-skills`.
+- Never restore the nested `plugins/codex-real-engineering-skills/` payload or entries pointing to it, even for compatibility.
+- Never make direct installs into `~/.codex/skills` or `~/.agents/skills` the primary route.
+- Prefer hard cutovers. Remove stale install routes and metadata instead of keeping shims.
 
-Do not reintroduce direct `~/.codex/skills` or `~/.agents/skills` install instructions as the primary path. Do not reintroduce a nested `plugins/codex-real-engineering-skills/` payload or any marketplace entry that points at it for compatibility. Marketplace catalogs should point at this flat plugin root: the repo-local public marketplace uses the GitHub `url` source for this repository, and in local development the umbrella `local-codex` marketplace uses `./plugins/codex-real-engineering-skills`.
+## Release authority
 
-## Documentation Authority
+Before adding automation, consult `CONTEXT.md` for terms, `docs/adr/` for packaging decisions, and `docs/release-checklist.md` for release checks. Follow `NOTICE.md`, `PRIVACY.md`, and `SECURITY.md` for legal, privacy, and reporting boundaries.
 
-Use these prose files as the release authority before adding automation:
+Use scripts only for deterministic steps. These documents set policy. Generated indexes, validators, and hidden scripts cannot override them.
 
-- `CONTEXT.md` defines repository terms.
-- `docs/adr/` records durable packaging decisions.
-- `docs/release-checklist.md` defines public release checks.
-- `NOTICE.md`, `PRIVACY.md`, and `SECURITY.md` define public-facing legal, privacy, and reporting boundaries.
-
-Use scripts only for deterministic mechanics. Do not make generated indexes, validators, or hidden scripts the policy authority for this repository.
-
-## Change Discipline
-
-Prefer hard cutovers. Remove stale install routes or metadata instead of keeping compatibility shims.
-
-When changing plugin packaging, verify all of:
-
-- `.codex-plugin/plugin.json` parses as JSON.
-- The flat plugin root contains the expected skill entrypoints under `skills/`.
-- A git-backed Codex marketplace install resolves from GitHub, and an enabled real Codex home exposes the namespaced skills in `codex debug prompt-input`.
+When packaging changes, use [the release checklist](docs/release-checklist.md) to verify that `.codex-plugin/plugin.json` parses as JSON and the expected `skills/` entrypoints exist. Test a Git-backed marketplace install from GitHub. In a real Codex home with the plugin enabled, verify the namespaced skills in `codex debug prompt-input`.
